@@ -213,6 +213,19 @@ impl Mod {
             Mod::Equation { .. } | Mod::Divide { .. } => None,
         }
     }
+    /// Sketch pattern spacing is a signed distance along its selected direction.
+    pub(crate) fn pattern_arrow_signed(&self, _second: bool) -> bool {
+        matches!(self, Mod::PatternRect { .. })
+    }
+
+    /// The second rectangular-pattern arrow edits the second spacing.
+    pub(crate) fn pattern_length2(&mut self) -> Option<&mut String> {
+        match self {
+            Mod::PatternRect { spacing2, .. } => Some(spacing2),
+            _ => None,
+        }
+    }
+
 }
 
 fn inputs(k: &Mod) -> Vec<SelInput> {
