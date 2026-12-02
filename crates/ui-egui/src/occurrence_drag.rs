@@ -84,7 +84,7 @@ pub(crate) fn paint(app: &SolveApp, painter: &egui::Painter, proj: &Proj) {
     if visual.delta == IDENTITY {
         return;
     }
-    let stroke = egui::Stroke::new(2.0, crate::ui_kit::Tokens::get().manipulator);
+    let stroke = egui::Stroke::new(2.0, solidcraft_theme::Tokens::get().manipulator);
     for [a, b] in visual.lines.iter() {
         if let (Some(a), Some(b)) = (
             proj.to_screen(apply_point(&visual.delta, *a)),
