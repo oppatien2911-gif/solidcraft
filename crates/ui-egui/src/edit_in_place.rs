@@ -377,7 +377,7 @@ fn prepare(app: &mut SolveApp, component: u64, path: Option<Vec<u64>>, ask: bool
         assembly_name: app.session.doc.name.clone(),
         part,
         component,
-        placement,
+        placement: placement.clone(),
         bodies,
         meshes: Arc::new(meshes),
         bounds,
@@ -512,7 +512,7 @@ fn take_refresh(app: &mut SolveApp) {
         crate::documents::edits_mut(app).into_iter().filter(of_assembly).map(|c| (c.component, c.placement.clone())).collect();
     let snaps: Vec<_> = placements
         .iter()
-        .map(|(component, placement)| crate::documents::session_at(app, &r.assembly).and_then(|s| snapshot(s, *component, placement)))
+        .map(|(component, placement)| crate::documents::session_at(app, &r.assembly).and_then(|s| snapshot(s, placement)))
         .collect();
     for (context, snap) in crate::documents::edits_mut(app).into_iter().filter(of_assembly).zip(snaps) {
         if let Some((bodies, meshes, bounds)) = snap {
