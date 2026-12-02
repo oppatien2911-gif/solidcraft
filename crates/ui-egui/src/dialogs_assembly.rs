@@ -579,7 +579,13 @@ pub(crate) fn mate_workspace(app: &SolveApp, ui: &mut egui::Ui, dialog: &mut Dia
             .assembly
             .joints
             .iter()
-            .filter(|joint| crate::timeline_scope::joint_in_edit_scope(app, joint))
+            .filter(|joint| {
+                let Some(component) = crate::timeline_scope::shown(app) else { return true };
+                let within = crate::timeline_scope::components_within(app, component);
+                [joint.a.occurrence, joint.b.occurrence].into_iter().any(|occurrence| {
+                    app.session.doc.occurrences.iter().any(|o| o.id == occurrence && within.contains(&o.component))
+                })
+            })
         {
             let (_, label) = joint_look(joint.kind, joint.constraint);
             let response = ui.button(&joint.name).on_hover_text(label);
